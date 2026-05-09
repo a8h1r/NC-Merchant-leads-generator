@@ -86,15 +86,17 @@ def send_discord_alert(lead_data):
         print(f"Failed to send Discord alert: {e}")
 
 if __name__ == "__main__":
-    # Test notification
-    test_lead = {
-        'business_name': 'Test Cafe',
-        'score': 10,
-        'tier': 'Greenfield',
-        'source': 'Wake County',
-        'address': '123 Main St, Raleigh, NC 27601',
-        'principal_name': 'John Doe',
-        'contractor_phone': '919-555-1234',
-        'permit_type': 'Commercial Interior'
-    }
-    send_discord_alert(test_lead)
+    # Test notification (Commented out to prevent dummy leads)
+    # test_lead = {
+    #     'business_name': 'Test Cafe',
+    #     'score': 10,
+    #     'tier': 'Greenfield',
+    #     'source': 'Wake County',
+    #     'address': '123 Main St, Raleigh, NC 27601',
+    #     'principal_name': 'John Doe',
+    #     'contractor_phone': '919-555-1234',
+    #     'permit_type': 'Commercial Interior'
+    # }
+    # send_discord_alert(test_lead)
+    pass
+
