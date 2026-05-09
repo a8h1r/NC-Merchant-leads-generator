@@ -1,0 +1,6 @@
+requests
+psycopg2-binary
+rapidfuzz
+schedule
+python-dotenv
+beautifulsoup4
