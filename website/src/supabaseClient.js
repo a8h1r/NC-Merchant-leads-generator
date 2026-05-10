@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-// These are your local Supabase keys. 
-// Do not use these in production without environment variables.
-const supabaseUrl = 'http://127.0.0.1:54321';
-const supabaseKey = 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
+  console.warn('Supabase credentials missing. Check your .env file or Vercel Environment Variables.');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseKey);

@@ -7,25 +7,40 @@ from datetime import datetime
 load_dotenv()
 
 def get_connection():
+    host = os.getenv("DB_HOST")
+    port = os.getenv("DB_PORT", "5432")
+    user = os.getenv("DB_USER", "postgres")
+    password = os.getenv("DB_PASS")
+    dbname = os.getenv("DB_NAME", "postgres")
+
+    if not all([host, password]):
+        print("\n" + "!"*60)
+        print("DATABASE CONFIGURATION MISSING!")
+        print("Ensure DB_HOST and DB_PASS are set in your .env file.")
+        print("!"*60 + "\n")
+        return None
+
     try:
         return psycopg2.connect(
-            host=os.getenv("DB_HOST", "localhost"),
-            port=os.getenv("DB_PORT", "54322"),
-            user=os.getenv("DB_USER", "postgres"),
-            password=os.getenv("DB_PASS", "postgres"),
-            database=os.getenv("DB_NAME", "postgres"),
-            connect_timeout=3
+            host=host,
+            port=port,
+            user=user,
+            password=password,
+            database=dbname,
+            connect_timeout=10
         )
     except psycopg2.OperationalError as e:
         print("\n" + "!"*60)
         print("DATABASE CONNECTION FAILED!")
-        print("Ensure Docker Desktop is running and Supabase is started.")
-        print("Run: 'supabase start' in your terminal.")
+        print(f"Error: {e}")
+        print("If connecting to Cloud Supabase, check your credentials and firewall.")
         print("!"*60 + "\n")
         raise e
 
 def init_db():
     conn = get_connection()
+    if not conn:
+        return
     cur = conn.cursor()
     try:
         cur.execute("CREATE SCHEMA IF NOT EXISTS merchant;")
@@ -61,6 +76,8 @@ def upsert_lead(lead_data):
     lead_data is a dictionary containing the lead details.
     """
     conn = get_connection()
+    if not conn:
+        return
     cur = conn.cursor()
     
     query = """
@@ -98,6 +115,8 @@ def upsert_lead(lead_data):
 
 def log_heartbeat():
     conn = get_connection()
+    if not conn:
+        return
     cur = conn.cursor()
     
     run_id = f"RUN-{datetime.now().strftime('%Y%m%d%H%M%S')}"
@@ -122,6 +141,8 @@ def get_leads_by_status(status=None):
     Fetch leads from the database. If status is provided, filters by status.
     """
     conn = get_connection()
+    if not conn:
+        return []
     cur = conn.cursor(cursor_factory=DictCursor)
     try:
         if status:
@@ -141,6 +162,8 @@ def update_lead_status(lead_id, new_status):
     Update the status of a specific lead.
     """
     conn = get_connection()
+    if not conn:
+        return False
     cur = conn.cursor()
     try:
         cur.execute("UPDATE public.leads SET status = %s WHERE id = %s", (new_status, lead_id))
