@@ -1,5 +1,18 @@
 {
-  "framework": "vite",
-  "buildCommand": "cd website && npm install && npm run build",
-  "outputDirectory": "website/dist"
+  "version": 2,
+  "builds": [
+    {
+      "src": "website/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/website/$1"
+    }
+  ]
 }
